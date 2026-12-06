@@ -64,6 +64,24 @@ detect_up() {
 	fi
 }
 
+reconnect() {
+	if [ "$SEL" = "ether" ]; then
+		ethercfg down
+		ethercfg up
+	elif [ "$SEL" = "wifi" ]; then
+		wificfg down
+		wificfg up
+	else
+		if [ "$ESTATUS" = "up" ]; then
+			ethercfg down
+			ethercfg up
+		else
+			wificfg down
+			wificfg up
+		fi
+	fi
+}
+
 status() {
 	if [ "$SEL" = "auto" ]; then
 		AUTO="auto: "
@@ -94,6 +112,9 @@ case "$1" in
 	;;
 "detect")
 	detect_up
+	;;
+"reconnect")
+	reconnect
 	;;
 "status")
 	status

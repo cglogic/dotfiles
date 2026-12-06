@@ -115,5 +115,6 @@ map global user 'd' ':db<ret>' -docstring 'Close buffer'
 map global user 'n' ':bn<ret>' -docstring 'Next buffer'
 map global user 'p' ':bp<ret>' -docstring 'Prev buffer'
 map global user 'g' ':grep ' -docstring 'Grep the project'
+map global user 'q' ':quit<ret>' -docstring 'Quit'
 
 source ~/.config/kak/rc/clipb.kak
